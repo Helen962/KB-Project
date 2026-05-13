@@ -1,4 +1,5 @@
-from openai import OpenAI
+import requests
+import json
 from django.conf import settings
 
 
@@ -7,11 +8,13 @@ class LLMClient:
 
     def __init__(self):
         """初始化 NVIDIA API 客户端"""
-        self.client = OpenAI(
-            base_url=settings.NVIDIA_API_BASE,
-            api_key=settings.NVIDIA_API_KEY
-        )
+        self.api_base = settings.NVIDIA_API_BASE
+        self.api_key = settings.NVIDIA_API_KEY
         self.model = settings.NVIDIA_MODEL
+        self.headers = {
+            "Content-Type": "application/json",
+            "Authorization": f"Bearer {self.api_key}"
+        }
 
     def generate(self, prompt, system_prompt=None, temperature=0.7, max_tokens=1024):
         """
@@ -39,16 +42,38 @@ class LLMClient:
             "content": prompt
         })
 
+        data = {
+            "model": self.model,
+            "messages": messages,
+            "temperature": temperature,
+            "max_tokens": max_tokens
+        }
+
         try:
-            response = self.client.chat.completions.create(
-                model=self.model,
-                messages=messages,
-                temperature=temperature,
-                max_tokens=max_tokens
+            response = requests.post(
+                self.api_base,
+                headers=self.headers,
+                json=data,
+                verify='davy.labs.lenovo.com.crt'  # 如果需要跳过 SSL 验证
             )
 
-            return response.choices[0].message.content
+            # 检查响应状态
+            if response.status_code != 200:
+                raise Exception(f"API 请求失败 (状态码: {response.status_code}): {response.text}")
 
+            # 解析响应
+            result = response.json()
+            
+            # 提取生成的内容
+            if "choices" in result and len(result["choices"]) > 0:
+                return result["choices"][0]["message"]["content"]
+            else:
+                raise Exception(f"API 响应格式异常: {result}")
+
+        except requests.exceptions.RequestException as e:
+            raise Exception(f"LLM 请求失败: {str(e)}")
+        except json.JSONDecodeError as e:
+            raise Exception(f"LLM 响应解析失败: {str(e)}")
         except Exception as e:
             raise Exception(f"LLM 生成失败: {str(e)}")
 

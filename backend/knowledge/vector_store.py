@@ -10,10 +10,13 @@ class VectorStore:
         """初始化 Chroma 客户端"""
         persist_dir = str(django_settings.CHROMA_PERSIST_DIR)
 
-        self.client = chromadb.Client(Settings(
-            persist_directory=persist_dir,
-            anonymized_telemetry=False
-        ))
+        self.client = chromadb.PersistentClient(
+            path=settings.VECTOR_DB_PATH,
+            settings=Settings(
+                anonymized_telemetry=False,  # 禁用遥测
+                allow_reset=True
+            )
+        )
 
         # 获取或创建集合
         self.collection = self.client.get_or_create_collection(

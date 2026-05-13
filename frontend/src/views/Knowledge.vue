@@ -3,11 +3,11 @@
     <el-card>
       <template #header>
         <div class="card-header">
-          <span>知识库管理</span>
+          <span>Knowledge Management</span>
           <div class="header-actions">
             <el-input
               v-model="searchText"
-              placeholder="搜索知识内容..."
+              placeholder="Search Knowledge..."
               style="width: 300px; margin-right: 10px"
               clearable
               @input="handleSearch"
@@ -18,7 +18,7 @@
             </el-input>
             <el-button type="primary" @click="loadFiles">
               <el-icon><Refresh /></el-icon>
-              刷新
+              REFRESH
             </el-button>
           </div>
         </div>
@@ -29,7 +29,7 @@
         <el-table-column type="expand">
           <template #default="props">
             <div class="expand-content">
-              <h4>知识块列表</h4>
+              <h4>Knowledge Category List</h4>
               <el-table :data="props.row.chunks" style="width: 100%">
                 <el-table-column prop="chunk_index" label="序号" width="80" />
                 <el-table-column prop="content" label="内容" show-overflow-tooltip />

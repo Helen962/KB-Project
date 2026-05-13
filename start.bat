@@ -13,7 +13,7 @@ if not exist .env (
 )
 
 echo [1/5] 检查 MySQL 连接...
-mysql -h localhost -u root -pkb_password -e "SELECT 1;" >nul 2>&1
+mysql -h localhost -u root -pMeatball-passw0rd! -e "SELECT 1;" >nul 2>&1
 if errorlevel 1 (
     echo [警告] MySQL 连接失败，请确保 MySQL 服务已启动
     echo 你可以使用 Docker: docker run -d --name kb-mysql -e MYSQL_ROOT_PASSWORD=kb_password -e MYSQL_DATABASE=knowledge_base -p 3306:3306 mysql:8.0
@@ -26,6 +26,7 @@ if errorlevel 1 (
     echo 你可以使用 Docker: docker run -d --name kb-redis -p 6379:6379 redis:7-alpine
 )
 
+set HF_ENDPOINT=https://hf-mirror.com
 echo [3/5] 启动 Django 后端...
 start "Django Backend" cmd /k "cd backend && python manage.py runserver 8000"
 timeout /t 3 >nul

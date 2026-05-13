@@ -3,7 +3,7 @@
     <el-aside width="220px" class="aside">
       <div class="logo">
         <el-icon :size="24"><Reading /></el-icon>
-        <span class="logo-text">知识库系统</span>
+        <span class="logo-text">Helen的Matryoshka Doll</span>
       </div>
       <el-menu
         :default-active="$route.path"
@@ -12,15 +12,15 @@
       >
         <el-menu-item index="/upload">
           <el-icon><Upload /></el-icon>
-          <span>知识上传</span>
+          <span>Get More Fun Knowledge</span>
         </el-menu-item>
         <el-menu-item index="/chat">
           <el-icon><ChatDotRound /></el-icon>
-          <span>智能问答</span>
+          <span>Chat</span>
         </el-menu-item>
         <el-menu-item index="/knowledge">
           <el-icon><Files /></el-icon>
-          <span>知识管理</span>
+          <span>Knowledge Management</span>
         </el-menu-item>
       </el-menu>
     </el-aside>
@@ -44,11 +44,11 @@ const route = useRoute()
 
 const currentTitle = computed(() => {
   const titleMap: Record<string, string> = {
-    '/upload': '知识上传',
-    '/chat': '智能问答',
-    '/knowledge': '知识管理'
+    '/upload': 'Get More Fun Knowledge',
+    '/chat': 'Chat',
+    '/knowledge': 'Knowledge Management'
   }
-  return titleMap[route.path] || '个人知识库系统'
+  return titleMap[route.path] || 'Helen External Brain'
 })
 </script>
 
